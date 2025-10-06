@@ -99,10 +99,14 @@ export async function FindMovies() {
 
 export async function LogOut() {
   const cookieStore = await cookies();
+  if(!cookieStore){
+    return;
+  }else{
   cookieStore.set("user", " ", {
     maxAge: 0,
     path: "/",
   });
 
   return redirect("/");
+}
 }

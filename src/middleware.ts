@@ -8,9 +8,9 @@ export function middleware(request: NextRequest) {
     return response;
   }
 
-  if(!user){
-      const response = NextResponse.next();
-      response.cookies.set("user", " ", {
+  if (!user) {
+    const response = NextResponse.next();
+    response.cookies.set("user", " ", {
       maxAge: 0,
       path: "/",
     });
@@ -19,12 +19,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/movies/[id]",
-    "/discover",
-    "/profile",
-    "/trending",
-    "/mylist",
-    "/movies",
-  ],
+  matcher: [ "/movies/:id", "/discover", "/profile", "/trending", "/mylist", "/movie"]
 };
