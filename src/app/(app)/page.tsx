@@ -6,7 +6,6 @@ function Home() {
     <div className="container px-4 flex flex-col mx-auto w-full relative top-[50px] space-y-10">
       <Hero />
       <Movies />
-      
     </div>
   );
 }

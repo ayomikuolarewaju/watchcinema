@@ -37,18 +37,14 @@ function Movies() {
   const handclicker = (x: number) => {
     if (x === movieList.length) {
       setNo(x);
-      console.log(no);
     } else {
       setNo(x);
     }
   };
 
-  {
-    console.log(movieList[no]?.title);
-  }
   return (
-    <div className="container px-4 flex flex-col mx-auto lg:w-[1400px] w-[500px] relative top-[150px] space-y-10 ">
-      <div className="hidden lg:flex justify-between items-center space-x-[20px] lg:w-[1200px] w-[300px]  font-bold text-red-800 cursor-pointer">
+    <div className="container px-4 flex flex-col mx-auto lg:w-[1400px] w-[500px] top-[150px] space-y-10 ">
+      <div className="hidden lg:flex justify-between items-center space-x-[20px] lg:w-[1200px] w-[300px]  font-bold text-red-800 cursor-pointer m-[50px]">
         {movieList.map((m, index) => (
           <div key={index} onClick={() => handclicker(m.id)}>
             {m.id === no ? (
@@ -61,9 +57,12 @@ function Movies() {
           </div>
         ))}
       </div>
+      <div className="text-black font-bold text-4xl mb-7">
+        {movieList[no]?.title}
+      </div>
       <div className="grid lg:grid-cols-3 grid-cols-1 items-center justify-center lg:w-[1200px] w-[400px] gap-4 mb-10">
-        {dt.map((movie, index: number) =>(
-           movie.name === movieList[no]?.title ?
+        {dt.map((movie: MoviesFace, index: number) =>
+          movie.name === movieList[no]?.title ? (
             <div
               key={index}
               className="p-4 border rounded-lg shadow-2xl space-y-5 w-[350px] flex flex-col justify-between items-start"
@@ -72,12 +71,10 @@ function Movies() {
                 <div>
                   <Image width={330} height={300} alt="movie_img" src={img} />
                 </div>
-                <div className="absolute top-[120px] z-50 ">
-                  <p className="flex justify-center items-center space-x-10 w-[70px] text-red-500">
-                    {movie.rating}
-                    <em>
-                      <FaStar color="yellow" />
-                    </em>
+                <div className="z-50 flex justify-center items-center space-x-[20px] w-[70px] text-red-800">
+                  <p className="">{movie.rating}</p>
+                  <p>
+                    <FaStar color="yellow" />
                   </p>
                 </div>
               </div>
@@ -106,9 +103,10 @@ function Movies() {
                 </p>
               </div>
             </div>
-          :
+          ) : (
             ""
-        ))}
+          )
+        )}
       </div>
     </div>
   );

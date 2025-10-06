@@ -1,29 +1,30 @@
 import { NextResponse, NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
-  const formSuccess = request.cookies.get("formSuccess")?.value;
+  const user = request.cookies.get("user")?.value;
 
-  // Allow access if cookie is set
-  if (formSuccess === "true") {
+  if (user) {
     const response = NextResponse.next();
+    return response;
+  }
 
-    response.cookies.set("formSuccess", "", {
+  if(!user){
+      const response = NextResponse.next();
+      response.cookies.set("user", " ", {
       maxAge: 0,
       path: "/",
     });
-
-    return response;
   }
   return NextResponse.redirect(new URL("/", request.url));
 }
 
 export const config = {
   matcher: [
-    `/(app)/movies/[id]`,
-    "/(app)/discover",
-    "/(app)/profile",
-    "/(app)/trending",
-    "/(app)/mylist",
-    "/(app)/movies",
+    `/movies/[id]`,
+    "/discover",
+    "/profile",
+    "/trending",
+    "/mylist",
+    "/movies",
   ],
 };

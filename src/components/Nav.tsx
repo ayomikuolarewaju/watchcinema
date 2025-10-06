@@ -1,12 +1,14 @@
+"use client"
 import React from "react";
 import Link from "next/link";
+import Logout from "@/components/Logout"
 // import Box from "@/components/MovieSearchBox";
 
 function Nav() {
   const menus = [
-    { title: "Discover", go: "../app/(app)/discover" },
-    { title: "Trending", go: "../app/(app)/trending" },
-    { title: "My List", go: "../app/(app)/mylist" },
+    { title: "Discover", go: "../../discover" },
+    { title: "Trending", go: "../../trending" },
+    { title: "My List", go: "../../mylist" },
   ];
   return (
     <div className="container px-4 lg:flex items-center justify-around mx-auto p-4 text-white w-full h-[100px] lg:mb-[100px] mb-[150px]">
@@ -32,13 +34,14 @@ function Nav() {
       </div>
 
       <div>{/* <Box /> */}</div>
-      <div>
+      <div className="flex space-x-[20px] w-[250px]">
         <Link
           href="/login"
           className="p-3 text-white rounded-lg w-[100px] bg-red-800 mx-auto font-bold capitalise cursor-pointer"
         >
           Sign In
         </Link>
+        <Logout/>
       </div>
     </div>
   );
