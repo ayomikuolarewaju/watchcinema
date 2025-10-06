@@ -3,6 +3,7 @@ import { LogOut } from "@/app/(app)/api/action";
 const Logout = () => {
   const deleteUser = async () => {
     await LogOut();
+    alert("logged out")
   };
 
   return (

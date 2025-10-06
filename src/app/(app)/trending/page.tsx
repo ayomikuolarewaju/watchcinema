@@ -7,6 +7,7 @@ import { MoviesFace } from "@/components/TypesFace";
 import { FaStar } from "react-icons/fa";
 import img from "@/images/1600.png";
 import Image from "next/image";
+import Link from "next/link"
 
 function page() {
   const [dt, setDt] = useState([]);
@@ -32,6 +33,7 @@ function page() {
             key={index}
             className="p-4 border rounded-lg shadow-2xl space-y-5 w-[350px] flex flex-col justify-between items-start"
           >
+            <Link href={`../movies/${movie.id}`}>
             <div className="flex flex-col mx-auto">
               <div>
                 <Image width={330} height={300} alt="movie_img" src={img} />
@@ -67,6 +69,7 @@ function page() {
                 <FaStar color="red" />
               </p>
             </div>
+            </Link>
           </div>
         ))}
       </div>
