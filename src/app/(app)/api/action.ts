@@ -15,9 +15,9 @@ export type SubErrors = {
 
 export async function Register(prevState: FormState, formdata: FormData) {
   try {
-    const name = formdata?.get("name");
-    const email = formdata?.get("email");
-    const password = formdata?.get("password");
+    const name = formdata?.get("name")?.toString() || "";
+    const email = formdata?.get("email")?.toString() || "";
+    const password = formdata?.get("password")?.toString() || "";
 
     console.log(name, email, password);
 
@@ -53,8 +53,8 @@ export async function Register(prevState: FormState, formdata: FormData) {
 
 export async function Logger(prevState: FormState, formdata: FormData) {
   try {
-    const email = formdata?.get("email");
-    const password = formdata?.get("password");
+    const email = formdata?.get("email") as string | null;
+    const password = formdata?.get("password") as string | null;
 
     console.log(email, password);
 
@@ -99,14 +99,65 @@ export async function FindMovies() {
 
 export async function LogOut() {
   const cookieStore = await cookies();
-  if(!cookieStore){
+  if (!cookieStore) {
     return;
-  }else{
-  cookieStore.set("user", " ", {
-    maxAge: 0,
-    path: "/",
-  });
+  } else {
+    cookieStore.set("user", " ", {
+      maxAge: 0,
+      path: "/",
+    });
 
-  return redirect("/");
+    return redirect("/");
+  }
 }
+
+export async function AddList(id: string) {
+  const data = await FindMovies();
+  const movie = data.filter((m) => m.id === id);
+  const cookieStore = await cookies();
+  const cookieData = cookieStore.get("user")?.value;
+
+  if (cookieData) {
+    const user = JSON.parse(cookieData);
+    const list = await prisma.myList.create({
+      data: {
+        userDataId: user?.id,
+        movies: {
+          create: [
+            {
+              title: movie[0]?.title,
+              name: movie[0]?.name,
+              year: movie[0]?.year,
+              rating: movie[0]?.rating,
+              duration: movie[0]?.duration,
+              discover: movie[0]?.discover,
+              trending: movie[0]?.trending,
+              image_url: movie[0]?.image_url,
+              director: movie[0]?.director,
+              cast: movie[0]?.cast,
+              language: movie[0]?.language,
+              synopsis: movie[0]?.synopsis,
+            },
+          ],
+        },
+      },
+    });
+    !list ? "" : "successfully addlist";
+  } else {
+    console.log("No user cookie found");
+  }
+}
+
+export async function getList() {
+  const cookieStore = await cookies();
+  const cookieData = cookieStore.get("user")?.value;
+  if (cookieData) {
+    const user = JSON.parse(cookieData);
+    const list = await prisma.myList.findMany({
+      where: {
+        userDataId: user?.id,
+      },
+    });
+    return list;
+  }
 }

@@ -13,7 +13,7 @@ export interface MoviesFace {
   language: string;
   synopsis: string;
   createdAt: Date;
-  myListId: string[] | null;
+  myListId: string | null;
 }
 
 export interface UserData {

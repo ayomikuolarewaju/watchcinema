@@ -19,5 +19,12 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [ "/movies/:id", "/discover", "/profile", "/trending", "/mylist", "/movie"]
+  matcher: [
+    "/movies/:id",
+    "/discover",
+    "/profile",
+    "/trending",
+    "/mylist",
+    "/movie",
+  ],
 };

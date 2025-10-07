@@ -10,7 +10,7 @@ import Image from "next/image";
 import Link from "next/link"
 
 function page() {
-  const [dt, setDt] = useState([]);
+  const [dt, setDt] = useState<MoviesFace[]>([]);
 
   useEffect(() => {
     const data = async () => {
@@ -60,7 +60,7 @@ function page() {
                 {movie.name}
               </p>
               <button
-                onClick={() => alert("added to my list")}
+                
                 className="p-2 rounded-md bg-red-800 text-white font-bold cursor-pointer"
               >
                 +List

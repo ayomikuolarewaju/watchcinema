@@ -97,7 +97,7 @@ function Movies() {
                     {movie.name}
                   </p>
                   <button
-                    onClick={() => alert("added to my list")}
+                   
                     className="p-2 rounded-md bg-red-800 text-white font-bold cursor-pointer"
                   >
                     +List

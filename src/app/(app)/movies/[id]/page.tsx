@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { FindMovies } from "@/app/(app)/api/action";
 import { MoviesFace } from "@/components/TypesFace";
 import { FaStar } from "react-icons/fa";
+import {AddList} from "@/app/(app)/api/action"
 import img from "@/images/1600.png";
 import Image from "next/image";
 
@@ -60,7 +61,7 @@ function page({params}:MovieProps) {
                       {movie[0]?.name}
                     </p>
                     <button
-                      onClick={() => alert("added to my list")}
+                      onClick={() => AddList(movie[0]?.id)}
                       className="p-2 rounded-md bg-red-800 text-white font-bold cursor-pointer"
                     >
                       +List
