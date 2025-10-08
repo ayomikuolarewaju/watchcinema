@@ -53,8 +53,8 @@ export async function Register(prevState: FormState, formdata: FormData) {
 
 export async function Logger(prevState: FormState, formdata: FormData) {
   try {
-    const email = formdata?.get("email") as string | null;
-    const password = formdata?.get("password") as string | null;
+    const email = formdata?.get("email")?.toString() || "";
+    const password = formdata?.get("password")?.toString() || "";
 
     console.log(email, password);
 
