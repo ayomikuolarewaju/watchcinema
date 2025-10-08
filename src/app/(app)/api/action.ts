@@ -11,9 +11,13 @@ export type SubErrors = {
   name?: string;
   password?: string;
   email?: string;
+  [key: string]: string | undefined;
 };
 
-export async function Register(prevState: FormState, formdata: FormData) {
+export async function Register(
+  prevState: FormState | undefined,
+  formdata: FormData
+) {
   try {
     const name = formdata?.get("name")?.toString() || "";
     const email = formdata?.get("email")?.toString() || "";
@@ -51,10 +55,13 @@ export async function Register(prevState: FormState, formdata: FormData) {
   return redirect("../../login");
 }
 
-export async function Logger(prevState: FormState, formdata: FormData) {
+export async function Logger(
+  prevState: FormState,
+  formdata: FormData
+): Promise<FormState | undefined> {
   try {
-    const email = formdata?.get("email")?.toString() || "";
-    const password = formdata?.get("password")?.toString() || "";
+    const email = formdata?.get("email")?.toString().trim() || "";
+    const password = formdata?.get("password")?.toString().trim() || "";
 
     console.log(email, password);
 
@@ -86,10 +93,11 @@ export async function Logger(prevState: FormState, formdata: FormData) {
       console.log("Login unsuccessful");
       return;
     }
+    redirect("/");
   } catch (error) {
     console.log("Error logging in:", error);
   }
-  return redirect("/");
+  return { error: {} };
 }
 
 export async function FindMovies() {

@@ -1,13 +1,17 @@
 "use client";
 import { useActionState, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Logger } from "@/app/(app)/api/action";
+import { FormState } from "@/app/(app)/api/action";
+import { SubErrors } from "@/app/(app)/api/action";
 
 export default function LoginPage() {
   const initialState = {
     error: {},
   };
-  const [state, formAction, isPending] = useActionState(Logger, initialState);
+  const [state, formAction, isPending] = useActionState<FormState, FormData>(
+    Logger,
+    initialState
+  );
 
   return (
     <div className="flex flex-col items-center justify-center h-screen">
@@ -38,14 +42,18 @@ export default function LoginPage() {
           type="submit"
           className="bg-red-800 text-white p-2 rounded w-full cursor-pointer"
         >
-          Sign In
+          {isPending ? "Signing in..." : "Sign In"}
         </button>
 
         <div>
-        <p>if not register click <a href="/register" className="underline">Here</a></p>
-      </div>
+          <p>
+            if not register click{" "}
+            <a href="/register" className="underline">
+              Here
+            </a>
+          </p>
+        </div>
       </form>
-      
     </div>
   );
 }
