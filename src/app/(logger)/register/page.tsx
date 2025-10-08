@@ -1,12 +1,17 @@
 "use client";
 import { useActionState } from "react";
 import { Register } from "@/app/(app)/api/action";
+import { FormState } from "@/app/(app)/api/action";
+import { SubErrors } from "@/app/(app)/api/action";
 
 export default function RegistrationPage() {
   const initialState = {
     error: {},
   };
-  const [state, formAction, isPending] = useActionState(Register, initialState);
+  const [state, formAction, isPending] = useActionState<FormState, FormData>(
+    Register,
+    initialState
+  );
 
   return (
     <div className="flex flex-col items-center justify-center h-screen">

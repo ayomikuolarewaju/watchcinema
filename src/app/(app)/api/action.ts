@@ -17,11 +17,11 @@ export type SubErrors = {
 export async function Register(
   prevState: FormState | undefined,
   formdata: FormData
-) {
+): Promise<FormState> {
   try {
-    const name = formdata?.get("name")?.toString() || "";
-    const email = formdata?.get("email")?.toString() || "";
-    const password = formdata?.get("password")?.toString() || "";
+    const name = formdata?.get("name")?.toString().trim() || "";
+    const email = formdata?.get("email")?.toString().trim() || "";
+    const password = formdata?.get("password")?.toString().trim() || "";
 
     console.log(name, email, password);
 
