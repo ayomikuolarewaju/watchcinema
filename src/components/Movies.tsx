@@ -8,7 +8,7 @@ import { MoviesFace } from "@/components/TypesFace";
 import Link from "next/link";
 
 function Movies() {
-  const [dt, setDt] = useState([]);
+  const [dt, setDt] = useState<MoviesFace[]>([]);
   const [no, setNo] = useState(0);
 
   useEffect(() => {
@@ -16,7 +16,7 @@ function Movies() {
       try {
         const res = await FindMovies();
         console.log(res);
-        setDt(res);
+        setDt(res ?? []);
       } catch (err) {
         console.error("Error fetching movies:", err);
       }
@@ -96,10 +96,7 @@ function Movies() {
                   <p className="p-2 rounded-md bg-red-200 text-red-800 font-bold">
                     {movie.name}
                   </p>
-                  <button
-                   
-                    className="p-2 rounded-md bg-red-800 text-white font-bold cursor-pointer"
-                  >
+                  <button className="p-2 rounded-md bg-red-800 text-white font-bold cursor-pointer">
                     +List
                   </button>
                   <p>
