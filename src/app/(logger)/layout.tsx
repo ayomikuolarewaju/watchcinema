@@ -1,6 +1,11 @@
-import "../../app/(app)/globals.css";
+import "@/app/(app)/globals.css";
+import { ReactNode } from "react";
 
-const LoggerLayout = ({ children }) => {
+interface RootLayoutProps {
+  children: ReactNode;
+}
+
+const LoggerLayout = ({ children }: RootLayoutProps) => {
   return (
     <html>
       <body className="bg-white">{children}</body>;
