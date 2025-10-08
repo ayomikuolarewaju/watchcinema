@@ -58,7 +58,7 @@ export async function Register(
 export async function Logger(
   prevState: FormState,
   formdata: FormData
-): Promise<FormState | undefined> {
+): Promise<FormState> {
   try {
     const email = formdata?.get("email")?.toString().trim() || "";
     const password = formdata?.get("password")?.toString().trim() || "";
@@ -89,9 +89,6 @@ export async function Logger(
         "user",
         JSON.stringify({ id: res.id, email: res.email, name: res.name })
       );
-    } else {
-      console.log("Login unsuccessful");
-      return;
     }
     redirect("/");
   } catch (error) {
